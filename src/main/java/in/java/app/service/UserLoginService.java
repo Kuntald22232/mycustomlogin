@@ -1,26 +1,43 @@
+
 package in.java.app.service;
 
+import in.java.app.dto.RegisterRequest;
 import in.java.app.entity.UserLogin;
 import in.java.app.repository.UserLoginRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
-import java.util.List;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 @Service
 public class UserLoginService {
 
-    @Autowired
-    private UserLoginRepository repo;
+    private final UserLoginRepository repo;
+    private final PasswordEncoder passwordEncoder;
 
+    public UserLoginService(
+            UserLoginRepository repo,
+            PasswordEncoder passwordEncoder) {
 
-    public UserLogin putUsername(UserLogin login)
-    {
-        return repo.save(login);
+        this.repo = repo;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    public List<UserLogin> showUserDetails()
-    {
-        return repo.findAll();
+    public UserLogin registerUser(RegisterRequest request) {
+
+        if (repo.existsByUsername(request.getUsername())) {
+            throw new IllegalArgumentException(
+                    "Username already exists"
+            );
+        }
+
+        UserLogin user = new UserLogin();
+
+        user.setUsername(request.getUsername());
+
+        user.setPassword(
+                passwordEncoder.encode(request.getPassword())
+        );
+
+        return repo.save(user);
     }
 }

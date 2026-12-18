@@ -1,6 +1,9 @@
+in\java\app\dto\LoginRequest.class
 in\java\app\repository\UserLoginRepository.class
+in\java\app\dto\ApiResponse.class
 in\java\app\MyCustomLoginApplication.class
 in\java\app\service\UserLoginService.class
+in\java\app\dto\RegisterRequest.class
 in\java\app\config\MyCustomSecurityConfig.class
 in\java\app\entity\UserLogin.class
 in\java\app\controller\MyController.class

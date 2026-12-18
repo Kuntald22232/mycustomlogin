@@ -1,5 +1,8 @@
 D:\CustomLog\MyCustomLogin\MyCustomLogin\src\main\java\in\java\app\config\MyCustomSecurityConfig.java
 D:\CustomLog\MyCustomLogin\MyCustomLogin\src\main\java\in\java\app\controller\MyController.java
+D:\CustomLog\MyCustomLogin\MyCustomLogin\src\main\java\in\java\app\dto\ApiResponse.java
+D:\CustomLog\MyCustomLogin\MyCustomLogin\src\main\java\in\java\app\dto\LoginRequest.java
+D:\CustomLog\MyCustomLogin\MyCustomLogin\src\main\java\in\java\app\dto\RegisterRequest.java
 D:\CustomLog\MyCustomLogin\MyCustomLogin\src\main\java\in\java\app\entity\UserLogin.java
 D:\CustomLog\MyCustomLogin\MyCustomLogin\src\main\java\in\java\app\MyCustomLoginApplication.java
 D:\CustomLog\MyCustomLogin\MyCustomLogin\src\main\java\in\java\app\repository\UserLoginRepository.java

@@ -3,13 +3,18 @@ package in.java.app.entity;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "user_login")
 public class UserLogin {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
-    String username;
-    String password;
+    private Long id;
+
+    @Column(unique = true, nullable = false)
+    private String username;
+
+    @Column(nullable = false)
+    private String password;
 
     public Long getId() {
         return id;
