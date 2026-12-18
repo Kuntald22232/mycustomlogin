@@ -71,6 +71,7 @@ public class MyCustomSecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/",
                                 "/api/register",
                                 "/api/login"
                         ).permitAll()

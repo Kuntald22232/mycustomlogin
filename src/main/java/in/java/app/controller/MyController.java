@@ -43,6 +43,10 @@ public class MyController {
         this.securityContextRepository = securityContextRepository;
     }
 
+    @GetMapping("/")
+    public ResponseEntity<String> home() {
+        return ResponseEntity.ok("MyCustomLogin Backend is Running!");
+    }
     // Registration
     @PostMapping("/register")
     public ResponseEntity<?> register(
