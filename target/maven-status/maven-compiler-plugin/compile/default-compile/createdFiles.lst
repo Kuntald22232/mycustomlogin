@@ -1,0 +1,8 @@
+in\java\app\repository\UserLoginRepository.class
+in\java\app\MyCustomLoginApplication.class
+in\java\app\service\UserLoginService.class
+in\java\app\config\MyCustomSecurityConfig.class
+in\java\app\entity\UserLogin.class
+in\java\app\controller\MyController.class
+in\java\app\service\CustomUserDetailsService.class
+in\java\app\service\CustomUserDetails.class
