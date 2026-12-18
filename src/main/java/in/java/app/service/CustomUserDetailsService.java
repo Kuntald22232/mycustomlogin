@@ -10,19 +10,22 @@ import org.springframework.stereotype.Service;
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
-    UserLoginRepository repo;
+    private final UserLoginRepository repo;
 
+    public CustomUserDetailsService(UserLoginRepository repo) {
+        this.repo = repo;
+    }
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String username)
+            throws UsernameNotFoundException {
+
         UserLogin userLogin = repo.findByUsername(username);
-        if (userLogin==null)
-        {
-            throw new UsernameNotFoundException("Username not found") ;
+
+        if (userLogin == null) {
+            throw new UsernameNotFoundException("Username not found");
         }
-        else
-        {
-            return new CustomUserDetails();
-        }
+
+        return new CustomUserDetails(userLogin);
     }
 }

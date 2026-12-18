@@ -1,28 +1,30 @@
 package in.java.app.service;
 
 import in.java.app.entity.UserLogin;
-import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import java.util.Arrays;
 import java.util.Collection;
-import java.util.List;
+import java.util.Collections;
 
 public class CustomUserDetails implements UserDetails {
 
-    UserLogin login;
+    private final UserLogin login;
 
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-
-        SimpleGrantedAuthority authority=new SimpleGrantedAuthority("ROLE_USER");
-        return Arrays.asList(authority);
+    public CustomUserDetails(UserLogin login) {
+        this.login = login;
     }
 
     @Override
-    public @Nullable String getPassword() {
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return Collections.singletonList(
+                new SimpleGrantedAuthority("ROLE_USER")
+        );
+    }
+
+    @Override
+    public String getPassword() {
         return login.getPassword();
     }
 
