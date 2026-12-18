@@ -72,10 +72,10 @@ public class MyCustomSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/",
+                                "/api/",
                                 "/api/register",
                                 "/api/login"
                         ).permitAll()
-
                         .anyRequest().authenticated()
                 )
 
